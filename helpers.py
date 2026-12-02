@@ -3,7 +3,7 @@ def get_input_filename(day):
 
 def get_input(day):
     with open(get_input_filename(day)) as f:
-        return f.readlines()
+        return f.read()
 
 def get_input_lines(day):
     with open(get_input_filename(day)) as f:

@@ -1,4 +1,5 @@
 import sys
+from time import time
 from helpers import get_input_lines
 
 
@@ -16,4 +17,6 @@ def solve(most):
 
 
 part = sys.argv[1] if len(sys.argv) > 1 else '1'
+start_time = time()
 print(solve(part == '1'))
+print(f"Execution time: {(time() - start_time):.8f} seconds")
