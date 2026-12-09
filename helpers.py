@@ -9,7 +9,10 @@ def get_input_lines(day):
     with open(get_input_filename(day)) as f:
         return [line.rstrip() for line in f]
 
-
+def dict_get_with_add(dict: dict, key, default):
+    if key not in dict.keys():
+        dict[key] = default
+    return dict[key]
     
 class Point:
     def __init__(self, x, y):
@@ -17,6 +20,15 @@ class Point:
         self.y = y
 
     def __str__(self):
-        return f"({self.x}, {self.y})"
+        return f"{self.x},{self.y}"
 
     __repr__ = __str__
+
+    def __eq__(self, value):
+        return self.x == value.x and self.y == value.y
+
+    def __ne__(self, value):
+        return self.x != value.x or self.y != value.y
+
+    def is_opposite(self, value) -> bool:
+        return self.x == -value.x and self.y == -value.y
