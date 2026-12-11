@@ -32,3 +32,20 @@ class Point:
 
     def is_opposite(self, value) -> bool:
         return self.x == -value.x and self.y == -value.y
+
+def draw(items: list, override = False):
+    line_up = "\033[A"
+
+    if override:
+        for n in range(len(items)):
+            print(line_up, end='')
+
+    if isinstance(items[0], str):
+        for line in items:
+            print(line)
+    else:
+        for line in items:
+            for c in line:
+                print(c, end='')
+            print()
+
