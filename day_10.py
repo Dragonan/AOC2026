@@ -1,4 +1,3 @@
-import enum
 import sys
 from time import time
 from operator import indexOf

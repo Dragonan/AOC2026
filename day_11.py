@@ -1,9 +1,6 @@
 import sys
 from time import time
-from enum import Enum
 from typing import Callable
-
-from colorama import init
 
 from helpers import get_input_lines
 
