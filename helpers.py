@@ -1,5 +1,5 @@
 def get_input_filename(day):
-    return 'inputs/day_' + day + '.input'
+    return f'inputs/day_{day}.input'
 
 def get_input(day):
     with open(get_input_filename(day)) as f:
@@ -30,8 +30,16 @@ class Point:
     def __ne__(self, value):
         return self.x != value.x or self.y != value.y
 
+    def __hash__(self):
+        return hash((self.x, self.y))
+
     def is_opposite(self, value) -> bool:
         return self.x == -value.x and self.y == -value.y
+
+
+def move_point(point: Point, offset: Point) -> Point:
+    return Point(point.x + offset.x, point.y + offset.y)
+
 
 def draw(items: list, override = False):
     line_up = "\033[A"
