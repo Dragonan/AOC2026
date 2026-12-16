@@ -1,3 +1,5 @@
+from enum import IntEnum
+
 def get_input_filename(day):
     return f'inputs/day_{day}.input'
 
@@ -36,6 +38,9 @@ class Point:
     def is_opposite(self, value) -> bool:
         return self.x == -value.x and self.y == -value.y
 
+    def in_bounds(self, max) -> bool:
+        return 0 <= self.x and self.x <= max and 0 <= self.y and self.y <= max
+
 
 def move_point(point: Point, offset: Point) -> Point:
     return Point(point.x + offset.x, point.y + offset.y)
@@ -57,3 +62,18 @@ def draw(items: list, override = False):
                 print(c, end='')
             print()
 
+class Dir(IntEnum):
+    UP = -1
+    DOWN = 1
+    LEFT = -2
+    RIGHT = 2
+
+dir_strs ={Dir.UP: 'U',
+           Dir.DOWN: 'D',
+           Dir.LEFT: 'L',
+           Dir.RIGHT: 'R'}
+
+dir_points = {Dir.DOWN: Point(0,1),
+              Dir.RIGHT: Point(1,0),
+              Dir.UP: Point(0,-1),
+              Dir.LEFT: Point(-1,0)}

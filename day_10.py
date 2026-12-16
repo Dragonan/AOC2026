@@ -1,20 +1,14 @@
 import sys
 from time import time
 from operator import indexOf
-from enum import IntEnum
 
-from helpers import get_input_lines, move_point, Point
+from helpers import get_input_lines, move_point, Point, Dir, dir_point
 
 START = '@'
 END = 'S'
 PATH = '.'
 WALL = '#'
 
-class Dir(IntEnum):
-    UP = -1
-    DOWN = 1
-    LEFT = -2
-    RIGHT = 2
 
 class Node:
     def __init__(self, coords: Point):
@@ -186,16 +180,6 @@ def solve_part1():
 
     return product
 
-dir_str ={Dir.UP: 'U',
-        Dir.DOWN: 'D',
-        Dir.LEFT: 'L',
-        Dir.RIGHT: 'R'}
-
-
-dirs = {Dir.DOWN: Point(0,1),
-    Dir.RIGHT: Point(1,0),
-    Dir.UP: Point(0,-1),
-    Dir.LEFT: Point(-1,0)}
 
 class WeightedNode:
     def __init__(self, coords: Point, weight: int):
@@ -225,8 +209,8 @@ def get_maze_weights(maze: list[str]) -> WeightedNode:
     while any(to_check):
         next_to_check = []
         for node in to_check:
-            for dir in dirs:
-                coords = move_point(node.coords, dirs[dir])
+            for dir in dir_point:
+                coords = move_point(node.coords, dir_point[dir])
 
                 if (dir in node.neighbours or
                     maze[coords.y][coords.x] == WALL):
@@ -255,7 +239,7 @@ def solve_region(start_nodes: list[WeightedNode], maze_width: int) -> int:
     history = {tuple(to_check[0].coords): 0}
     while any(to_check):
         state = to_check.pop(0)
-        for dir in dirs:
+        for dir in dir_point:
             new_robots = [r.neighbours.get(dir, r) for r in state.robots]
             new_state = RobotState(new_robots, state.steps+1)
 
